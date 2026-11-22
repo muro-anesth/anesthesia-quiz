@@ -1,5 +1,6 @@
 import {
   useState,
+  useRef,
   type Dispatch,
   type SetStateAction,
   type RefObject,
@@ -26,7 +27,6 @@ type Options = {
 
 export function useExamSession({
   user,
-  selected,
   setSelected,
   setQuestion,
   setIsCorrect,
@@ -34,6 +34,8 @@ export function useExamSession({
   setPhase,
   loadingRef,
 }: Options) {
+  const responseRef = useRef({keys: [] as ChoiceKey[], answered: false});
+  const activeQuestionRef = useRef<Question | null>(null);
   const [examQuestions, setExamQuestions] = useState<Question[]>([]);
   const [examIndex, setExamIndex] = useState(0);
   const [examAnswers, setExamAnswers] = useState<
@@ -63,6 +65,8 @@ export function useExamSession({
     setExamStartTime(Date.now());
     const qs = await getQuestionsForYear(`${baseYear}a`);
     setExamQuestions(qs);
+    activeQuestionRef.current = qs[0];
+    responseRef.current = {keys: [], answered: false};
     setQuestion(qs[0]);
     setSelected([]);
     setIsCorrect(null);
@@ -73,14 +77,18 @@ export function useExamSession({
   async function handleExamAnswer(key: ChoiceKey) {
     if (!examQuestions[examIndex]) return;
     const q = examQuestions[examIndex];
-    const isX2 = q.answer.length === 2;
+    if (activeQuestionRef.current !== q || responseRef.current.answered) return;
+    const selected = responseRef.current.keys;
+    const selectionCount = q.answer.length;
 
-    if (isX2) {
+    if (selectionCount > 1) {
       const next = selected.includes(key)
         ? selected.filter((k) => k !== key)
         : [...selected, key];
+      responseRef.current.keys = next;
       setSelected(next);
-      if (next.length === 2) {
+      if (next.length === selectionCount) {
+        responseRef.current.answered = true;
         const normalize = (s: string) => s.split("").sort().join("");
         const correct = normalize(next.join("")) === normalize(q.answer);
         setIsCorrect(correct);
@@ -98,6 +106,7 @@ export function useExamSession({
         setPhase("exam_answered");
       }
     } else {
+      responseRef.current.answered = true;
       const normalize = (s: string) => s.split("").sort().join("");
       const correct = normalize(key) === normalize(q.answer);
       setIsCorrect(correct);
@@ -146,6 +155,8 @@ export function useExamSession({
       }
     } else {
       setExamIndex(next);
+      activeQuestionRef.current = examQuestions[next];
+      responseRef.current = {keys: [], answered: false};
       setQuestion(examQuestions[next]);
       setSelected([]);
       setIsCorrect(null);
@@ -161,6 +172,8 @@ export function useExamSession({
     setExamIndex(0);
     const qs = await getQuestionsForYear(`${examBaseYear}b`);
     setExamQuestions(qs);
+    activeQuestionRef.current = qs[0];
+    responseRef.current = {keys: [], answered: false};
     setQuestion(qs[0]);
     setSelected([]);
     setIsCorrect(null);

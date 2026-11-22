@@ -991,11 +991,16 @@ test("screen markup matches original unaffected screens and reviewed answer pane
   if (process.env.RECORD_STARS_BASELINE === '1') fs.writeFileSync('tests/stars-screen-baseline.json', JSON.stringify(Object.fromEntries(starsChanged.map(name => [name, hashes[name]])), null, 2) + '\n');
   const starsUpdated = JSON.parse(fs.readFileSync('tests/stars-screen-baseline.json'));
   assert.deepEqual(Object.keys(starsUpdated).sort(), [...starsChanged].sort());
+  // 2026 X3 support: visually reviewed selection text and aria-pressed states.
+  // Preserve all historical baselines; replace only the two multi-choice states.
+  const multiUpdated = JSON.parse(fs.readFileSync('tests/multi-selection-baseline.json'));
+  assert.deepEqual(Object.keys(multiUpdated).sort(), ['multi-answered', 'multi-selected']);
   assert.deepEqual(hashes, {
     ...JSON.parse(fs.readFileSync("tests/screen-baseline.json")),
     ...updated,
     ...learningUpdated,
     ...starsUpdated,
+    ...multiUpdated,
   });
 });
 
@@ -1133,5 +1138,68 @@ test('every approved scanned question completes display, correct response, expla
    assert.equal(saved.length,1,row.id+' save count');
    assert.equal(saved[0][1],row.id);assert.equal(saved[0][2],row.data.answer);
   } finally {await s.close();}
+ }
+});
+
+
+const x3Question = (part='a',num=59) => ({...q('q'+num),id:`2026${part}-${num}`,year:`2026${part}`,qnum:num,
+ stem:'【合成データ】3つ選べ。',choices:{a:'項目A',b:'項目B',c:'項目C',d:'項目D',e:'項目E'},answer:part==='a'?'bcd':'abc'});
+test('X3 waits for three choices, supports deselection and grades order-independently before saving once',async()=>{
+ const question=x3Question();const s=await setup({question});
+ await s.click('クイズ');assert.match(s.text(),/3つ選んでください（0\/3）/);
+ await s.clickChoice('d');await s.clickChoice('b');
+ assert.match(s.text(),/3つ選んでください（2\/3）/);assert.ok(!s.button('次の問題 →'));
+ assert.equal(s.renderer.root.findAllByProps({'aria-pressed':true}).length,2);
+ assert.match(s.text(),/✓ 選択中/);
+ await s.clickChoice('b');assert.match(s.text(),/（1\/3）/);
+ await s.clickChoice('c');assert.match(s.text(),/（2\/3）/);
+ await s.clickChoice('b');assert.match(s.text(),/✓ 正解/);
+ await s.click('解説を見る');assert.equal(s.calls.filter(Array.isArray).length,0);
+ await s.click('×');await s.click('保存して終了');
+ const saves=s.calls.filter(Array.isArray);assert.equal(saves.length,1);assert.equal(saves[0][1],question.id);
+ assert.equal(saves[0][2],'dcb');assert.equal(saves[0][3],'bcd');assert.equal(saves[0][4],'good');
+ await s.close();
+});
+test('X3 incorrect combination remains unanswered after two and records an automatic Again after three',async()=>{
+ const s=await setup({question:x3Question()});await s.click('クイズ');
+ await s.clickChoice('a');await s.clickChoice('c');assert.ok(!s.button('次の問題 →'));
+ await s.clickChoice('d');assert.match(s.text(),/✗ 不正解/);assert.match(s.text(),/B・C・D/);
+ await s.click('保存して終了');assert.equal(s.calls.filter(Array.isArray)[0][4],'again');await s.close();
+});
+test('daily and starred X3 questions keep all three selected keys through their existing save path',async()=>{
+ for(const mode of ['daily','stars']){
+  const question=x3Question();const s=await setup({dailyQuestions:[question],starQuestions:[question],starStore:new Map([['test',[question.id]]])});
+  if(mode==='daily')await s.click('今日の20問');
+  else {await s.click('★を振り返る');await s.click('★の問題だけ解く');}
+  await s.clickChoice('b');await s.clickChoice('c');assert.match(s.text(),/（2\/3）/);
+  await s.clickChoice('d');assert.match(s.text(),/✓ 正解/);await s.click('保存して終了');
+  const saves=s.calls.filter(Array.isArray);assert.equal(saves.length,1);assert.equal(saves[0][2],'bcd');await s.close();
+ }
+});
+test('exam X3 in both A and B waits for three and preserves all-or-nothing grading and selected keys',async()=>{
+ const a=x3Question(),b=x3Question('b',57);
+ const s=await setup({years:['2026a','2026b'],examQuestions:{'2026a':[a],'2026b':[b]}});
+ await s.click('試験モード');await s.click('2026年度');
+ await s.clickChoice('d');await s.clickChoice('b');assert.match(s.text(),/（2\/3）/);assert.ok(!s.button('結果を見る'));
+ await s.clickChoice('c');assert.match(s.text(),/✓ 正解/);await s.click('結果を見る');await s.click('B問題へ進む');
+ assert.match(s.text(),/（0\/3）/);await s.clickChoice('a');await s.clickChoice('b');assert.ok(!s.button('結果を見る'));
+ await s.clickChoice('e');assert.match(s.text(),/✗ 不正解/);await s.click('結果を見る');
+ const result=s.calls.find(c=>Array.isArray(c)&&c[0]==='exam')[1];
+ assert.equal(result.score,50);assert.equal(result.totalQuestions,2);assert.equal(result.correctAnswers,1);
+ assert.deepEqual(Array.from(result.answers,a=>a.selected),['dbc','abe']);
+ assert.equal(s.calls.filter(c=>Array.isArray(c)&&c[0]!=='exam').length,0);await s.close();
+});
+
+
+test('closely spaced X3 taps count each distinct option once and cannot grade the last tap twice',async()=>{
+ for(const mode of ['quiz','exam']){
+  const question=x3Question();const s=await setup({question,years:['2026a','2026b'],examQuestions:{'2026a':[question],'2026b':[x3Question('b',57)]}});
+  if(mode==='quiz')await s.click('クイズ');else{await s.click('試験モード');await s.click('2026年度');}
+  const handler=key=>s.renderer.root.findAllByType('button').find(b=>(b.children||[]).flatMap(n=>n?.children||[]).join('').startsWith(key.toUpperCase()+'.')).props.onClick;
+  const b=handler('b'),c=handler('c'),d=handler('d');
+  await act(async()=>{b();c();d();d();});assert.match(s.text(),/✓ 正解/);
+  if(mode==='quiz'){await s.click('保存して終了');assert.equal(s.calls.filter(Array.isArray).length,1);}
+  else{await s.click('結果を見る');await s.click('B問題へ進む');await s.clickChoice('a');await s.clickChoice('b');await s.clickChoice('c');await s.click('結果を見る');const result=s.calls.find(c=>Array.isArray(c)&&c[0]==='exam')[1];assert.equal(result.totalQuestions,2);assert.equal(result.score,100);}
+  await s.close();
  }
 });

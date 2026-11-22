@@ -138,11 +138,11 @@ export function QuestionScreen({
                 />
               )}
 
-              {question.answer.length === 2 && phase === "question" && (
+              {question.answer.length > 1 && phase === "question" && (
                 <div
                   style={{ fontSize: 12, color: "#fbbf24", marginBottom: 8 }}
                 >
-                  ※ 2つ選んでください（{selected.length}/2）
+                  ※ {question.answer.length}つ選んでください（{selected.length}/{question.answer.length}）
                 </div>
               )}
               <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
@@ -174,6 +174,7 @@ export function QuestionScreen({
                     <button
                       key={key}
                       onClick={() => handleAnswer(key)}
+                      aria-pressed={question.answer.length > 1 ? isSelected : undefined}
                       disabled={phase === "answered"}
                       style={{
                         background: bg,
@@ -191,7 +192,7 @@ export function QuestionScreen({
                       <span style={{ fontWeight: 700, minWidth: 18 }}>
                         {key.toUpperCase()}.
                       </span>
-                      <span><QuestionText text={choiceText} /></span>
+                      <span><QuestionText text={choiceText} />{question.answer.length > 1 && phase === "question" && isSelected && <span style={{ marginLeft: 8, fontWeight: 700 }}>✓ 選択中</span>}</span>
                     </button>
                   );
                 })}

@@ -205,11 +205,11 @@ export function ExamQuestionScreen({
                 />
               )}
 
-              {question.answer.length === 2 && phase === "exam_question" && (
+              {question.answer.length > 1 && phase === "exam_question" && (
                 <div
                   style={{ fontSize: 12, color: "#fbbf24", marginBottom: 8 }}
                 >
-                  ※ 2つ選んでください（{selected.length}/2）
+                  ※ {question.answer.length}つ選んでください（{selected.length}/{question.answer.length}）
                 </div>
               )}
 
@@ -242,6 +242,7 @@ export function ExamQuestionScreen({
                     <button
                       key={key}
                       onClick={() => handleExamAnswer(key)}
+                      aria-pressed={question.answer.length > 1 ? isSelected : undefined}
                       disabled={phase === "exam_answered"}
                       style={{
                         background: bg,
@@ -260,7 +261,7 @@ export function ExamQuestionScreen({
                       <span style={{ fontWeight: 700, minWidth: 18 }}>
                         {key.toUpperCase()}.
                       </span>
-                      <span><QuestionText text={choiceText} /></span>
+                      <span><QuestionText text={choiceText} />{question.answer.length > 1 && phase === "exam_question" && isSelected && <span style={{ marginLeft: 8, fontWeight: 700 }}>✓ 選択中</span>}</span>
                     </button>
                   );
                 })}

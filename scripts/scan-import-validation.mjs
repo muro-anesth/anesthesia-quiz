@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const categories = JSON.parse(readFileSync(new URL('../src/lib/questionCategories.json', import.meta.url)));
 
-const allowedYears = new Set(['2014a','2014b','2015a','2015b','2016a','2016b','2017a','2017b','2018a','2018b','2022a','2022b']);
+const allowedYears = new Set(['2014a','2014b','2015a','2015b','2016a','2016b','2017a','2017b','2018a','2018b','2022a','2022b','2026a','2026b']);
 const requiredChecks = ['transcription','answer','explanation','images','handwriting','category'];
 
 // Fail closed: staging OCR must never become a live question by accident.
@@ -26,7 +26,8 @@ export function validateScanImport(bundle) {
     assert.ok(categories.includes(q.category) && q.category !== '未分類', `${id}: category required`);
     assert.deepEqual(Object.keys(q.choices).sort(), ['a','b','c','d','e'], `${id}: choices incomplete`);
     assert.ok(Object.values(q.choices).every(x=>typeof x === 'string' && x.trim()), `${id}: empty choice`);
-    assert.ok(/^[a-e]{1,2}$/.test(q.answer) && new Set(q.answer).size===q.answer.length, `${id}: answer invalid or unsupported selection count`);
+    assert.ok(/^[a-e]{1,3}$/.test(q.answer) && new Set(q.answer).size===q.answer.length, `${id}: answer invalid or unsupported selection count`);
+    assert.ok(q.answer.length !== 3 || (q.year.startsWith('2026') && /3つ選べ/.test(q.stem)), `${id}: three selections require an explicit 2026 X3 source`);
     assert.ok(typeof q.explanation === 'string' && q.explanation.trim().length >= 30, `${id}: explanation absent`);
     assert.ok(Array.isArray(q.review.sources) && q.review.sources.length>0 && q.review.sources.every(x=>typeof x==='string' && /^https:\/\//.test(x)), `${id}: sources absent`);
     assert.ok(typeof q.review.sourceFile==='string' && q.review.sourceFile, `${id}: original source absent`);

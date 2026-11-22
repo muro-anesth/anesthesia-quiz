@@ -51,3 +51,14 @@ test('scan import requires the exact approved image to be published before apply
  }}),1);
  assert.equal(calls,1);
 });
+
+
+test('2026 X3 requires three distinct options and an explicit three-selection instruction',async()=>{
+ const {validateScanImport}=await import('../scripts/scan-import-validation.mjs');
+ const b=sample(); const q=b.questions[0];q.year='2026a';q.qnum=59;q.answer='bcd';q.stem='困難気道の因子はどれか。3つ選べ。';
+ assert.equal(validateScanImport(b)[0].data.answer,'bcd');
+ q.year='2026b';assert.equal(validateScanImport(b)[0].id,'2026b-59');
+ for(const mutate of [q=>q.answer='bbc',q=>q.answer='abcd',q=>q.stem='2つ選べ。',q=>q.year='2018a',q=>q.review.handwriting=false]){
+  const c=structuredClone(b);mutate(c.questions[0]);assert.throws(()=>validateScanImport(c));
+ }
+});

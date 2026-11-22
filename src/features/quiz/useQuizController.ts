@@ -70,6 +70,7 @@ export function useQuizController() {
   const daily = useDailyQuiz(user?.uid, phase);
   const dailyRenderedAttemptId = daily.active && daily.session && question ? daily.attemptId(question.id) : null;
   const answerLockRef = useRef(false);
+  const responseRef = useRef<{attempt: string; keys: ChoiceKey[]; answered: boolean} | null>(null);
   const dailyQuestionIdRef = useRef<string | null>(null);
   const dailySelectedRef = useRef<ChoiceKey[]>([]);
 
@@ -308,16 +309,25 @@ export function useQuizController() {
     if (!ownsUI()) return;
     if (phase !== "question" || !question) return;
     if (daily.active && answerLockRef.current) return;
-    const isX2 = question.answer.length === 2;
+    // Keep closely spaced taps in the same render, while rejecting handlers
+    // captured for a previous question/attempt.
+    if (renderedAttemptId !== attemptIdRef.current) return;
+    if (!daily.active && responseRef.current?.attempt !== renderedAttemptId) {
+      responseRef.current = {attempt: renderedAttemptId, keys: [], answered: false};
+    }
+    if (!daily.active && responseRef.current?.answered) return;
+    const selectionCount = question.answer.length;
 
-    if (isX2) {
-      const currentSelected = daily.active ? dailySelectedRef.current : selected;
+    if (selectionCount > 1) {
+      const currentSelected = daily.active ? dailySelectedRef.current : responseRef.current!.keys;
       const next = currentSelected.includes(key)
         ? currentSelected.filter((k) => k !== key)
         : [...currentSelected, key];
       if (daily.active) dailySelectedRef.current = next;
+      else responseRef.current!.keys = next;
       setSelected(next);
-      if (next.length === 2) {
+      if (next.length === selectionCount) {
+        if (!daily.active) responseRef.current!.answered = true;
         answerLockRef.current = true;
         setPhase("answered");
         const normalize = (s: string) => s.split("").sort().join("");
@@ -327,6 +337,7 @@ export function useQuizController() {
         playSound(correct ? "correct" : "incorrect");
       }
     } else {
+      if (!daily.active) responseRef.current!.answered = true;
       answerLockRef.current = true;
       setSelected([key]);
       setPhase("answered");
