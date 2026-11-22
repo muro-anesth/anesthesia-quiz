@@ -1,0 +1,869 @@
+{
+  "year": 2026,
+  "answerStatus": "inferred",
+  "officialAnswerVerified": false,
+  "reviewedOn": "2026-11-22",
+  "questions": [
+    {
+      "id": "2026a-1",
+      "answer": "d",
+      "sources": [
+        "https://link.springer.com/article/10.1007/s00268-018-4844-y"
+      ]
+    },
+    {
+      "id": "2026a-2",
+      "answer": "ab",
+      "sources": [
+        "https://anesth.or.jp/files/pdf/20150526guideline.pdf"
+      ]
+    },
+    {
+      "id": "2026a-3",
+      "answer": "de",
+      "sources": [
+        "https://ja-ces.or.jp/ja-ces/wp-content/uploads/2020/02/b6d3cafd806361d78cb3523d2b290518.pdf"
+      ]
+    },
+    {
+      "id": "2026a-4",
+      "answer": "e",
+      "sources": [
+        "https://www.pmda.go.jp/PmdaSearch/kikiDetail/ResultDataSetPDF/530361_20900BZY00861000_A_01_13",
+        "https://ja-ces.or.jp/wordpress/ce/wp-content/uploads/2013/03/guidelines2.pdf",
+        "https://www.pmda.go.jp/files/000207017.pdf"
+      ]
+    },
+    {
+      "id": "2026a-5",
+      "answer": "bc",
+      "sources": [
+        "https://anesth.or.jp/files/pdf/guideline_akuseikounetsu.pdf"
+      ]
+    },
+    {
+      "id": "2026a-6",
+      "answer": "b",
+      "sources": [
+        "https://anesth.or.jp/files/pdf/guideline_0604.pdf"
+      ]
+    },
+    {
+      "id": "2026a-7",
+      "answer": "a",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7034808/"
+      ]
+    },
+    {
+      "id": "2026a-8",
+      "answer": "d",
+      "sources": [
+        "https://www.openanesthesia.org/keywords/inhaled-anesthetic-agents-mechanism-of-action-uptake-and-distribution/"
+      ]
+    },
+    {
+      "id": "2026a-9",
+      "answer": "b",
+      "sources": [
+        "https://anesth.or.jp/files/pdf/4_inhalation_anesthetic.pdf"
+      ]
+    },
+    {
+      "id": "2026a-10",
+      "answer": "d",
+      "sources": [
+        "https://minds.jcqhc.or.jp/common/summary/pdf/c00384.pdf"
+      ]
+    },
+    {
+      "id": "2026a-11",
+      "answer": "ae",
+      "sources": [
+        "https://anesth.or.jp/files/pdf/4_analgesics_and_antagonists.pdf",
+        "https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/430574_7224400A1034_1_11",
+        "https://www.jspen.or.jp/publication/journal/posts/89"
+      ]
+    },
+    {
+      "id": "2026a-12",
+      "answer": "d",
+      "sources": [
+        "https://www.jstage.jst.go.jp/article/jjsca/41/3/41_261/_pdf"
+      ]
+    },
+    {
+      "id": "2026a-13",
+      "answer": "ce",
+      "sources": [
+        "https://www.mhlw.go.jp/content/11127000/001665404.pdf"
+      ]
+    },
+    {
+      "id": "2026a-14",
+      "answer": "a",
+      "sources": [
+        "https://anesth.or.jp/files/pdf/kangae2.pdf"
+      ]
+    },
+    {
+      "id": "2026a-15",
+      "answer": "ad",
+      "sources": [
+        "https://www.j-circ.or.jp/cms/wp-content/uploads/2022/03/JCS2022_hiraoka.pdf"
+      ]
+    },
+    {
+      "id": "2026a-16",
+      "answer": "de",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC2869280/"
+      ]
+    },
+    {
+      "id": "2026a-17",
+      "answer": "e",
+      "sources": [
+        "https://www.openanesthesia.org/keywords/postoperative-delirium-in-aging-patients/"
+      ]
+    },
+    {
+      "id": "2026a-18",
+      "answer": "c",
+      "sources": [
+        "https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/470034_1141400A2020_1_06"
+      ]
+    },
+    {
+      "id": "2026a-19",
+      "answer": "bc",
+      "sources": [
+        "https://www.openanesthesia.org/keywords/traumatic-brain-injury/",
+        "https://www.jsicm.org/meeting/jsicm45/pdf/45_syoroku.pdf"
+      ]
+    },
+    {
+      "id": "2026a-20",
+      "answer": "e",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC3343430/"
+      ]
+    },
+    {
+      "id": "2026a-21",
+      "answer": "bd",
+      "sources": [
+        "https://www.jstage.jst.go.jp/article/jjsca/39/4/39_446/_article/-char/ja/"
+      ]
+    },
+    {
+      "id": "2026a-22",
+      "answer": "d",
+      "sources": [
+        "https://www.openanesthesia.org/keywords/rapid-sequence-induction-and-cricoid-pressure/"
+      ]
+    },
+    {
+      "id": "2026a-23",
+      "answer": "b",
+      "sources": [
+        "https://www.pmda.go.jp/RMP/www/670227/2c383158-3225-430d-b15f-a78a6c892a31/670227_3399414D1022_01_005RMPm.pdf"
+      ]
+    },
+    {
+      "id": "2026a-24",
+      "answer": "c",
+      "sources": [
+        "https://www.mhlw.go.jp/content/11127000/001665404.pdf"
+      ]
+    },
+    {
+      "id": "2026a-25",
+      "answer": "b",
+      "sources": [
+        "https://anesth.or.jp/users/person/perioperative_training"
+      ]
+    },
+    {
+      "id": "2026a-26",
+      "answer": "c",
+      "sources": [
+        "https://www.chemotherapy.or.jp/uploads/files/guideline/jyutsugo_shiyou_jissen.pdf"
+      ]
+    },
+    {
+      "id": "2026a-27",
+      "answer": "e",
+      "sources": [
+        "https://www.j-circ.or.jp/cms/wp-content/uploads/2018/07/JCS2018_kurita_nogami.pdf",
+        "https://www.jacc.org/doi/10.1016/j.jacc.2018.10.043"
+      ]
+    },
+    {
+      "id": "2026a-28",
+      "answer": "c",
+      "sources": [
+        "https://amr.ncgm.go.jp/pdf/20231116_02.pdf"
+      ]
+    },
+    {
+      "id": "2026a-29",
+      "answer": "e",
+      "sources": [
+        "https://anesth.or.jp/files/pdf/20150427-2guidelin.pdf"
+      ]
+    },
+    {
+      "id": "2026a-30",
+      "answer": "a",
+      "sources": [
+        "https://www.openanesthesia.org/keywords/pulse-oximetry/"
+      ]
+    },
+    {
+      "id": "2026a-31",
+      "answer": "a",
+      "sources": [
+        "https://www.openanesthesia.org/keywords/bronchospasm/"
+      ]
+    },
+    {
+      "id": "2026a-32",
+      "answer": "d",
+      "sources": [
+        "https://www.openanesthesia.org/keywords/hypoxia-during-one-lung-ventilation/"
+      ]
+    },
+    {
+      "id": "2026a-33",
+      "answer": "d",
+      "sources": [
+        "https://anesth.or.jp/files/pdf/safe_airway_management_extubation_early_postoperative_period.pdf"
+      ]
+    },
+    {
+      "id": "2026a-34",
+      "answer": "a",
+      "sources": [
+        "https://www.openanesthesia.org/keywords/bronchospasm/"
+      ]
+    },
+    {
+      "id": "2026a-35",
+      "answer": "b",
+      "sources": [
+        "https://www.openanesthesia.org/keywords/physiologic-changes-in-pregnancy/"
+      ]
+    },
+    {
+      "id": "2026a-36",
+      "answer": "e",
+      "sources": [
+        "https://ja-ces.or.jp/wordpress/ce/wp-content/uploads/2013/03/guidelines2.pdf",
+        "https://www.pmda.go.jp/medical_devices/2020/M20200327001/370141000_30200BZX00084_F100_1.pdf"
+      ]
+    },
+    {
+      "id": "2026a-37",
+      "answer": "e",
+      "sources": [
+        "https://www.jssoc.or.jp/uploads/files/info/info20251211.pdf"
+      ]
+    },
+    {
+      "id": "2026a-38",
+      "answer": "b",
+      "sources": [
+        "https://anesth.or.jp/files/pdf/guideline_checkout_20221117.pdf"
+      ]
+    },
+    {
+      "id": "2026a-39",
+      "answer": "de",
+      "sources": [
+        "https://anesth.or.jp/files/pdf/practical_guide_for_central_arrest.pdf",
+        "https://www.openanesthesia.org/keywords/postoperative-visual-loss/"
+      ]
+    },
+    {
+      "id": "2026a-40",
+      "answer": "c",
+      "sources": [
+        "https://www.jsicm.org/publication/ICU-kijun.html",
+        "https://www.kankyokansen.org/uploads/uploads/files/localseminar2024_02_qa.pdf",
+        "https://www.mhlw.go.jp/content/12404000/001529510.pdf"
+      ]
+    },
+    {
+      "id": "2026a-41",
+      "answer": "c",
+      "sources": [
+        "https://anesth.or.jp/files/pdf/kyoiku4_20220627.pdf"
+      ]
+    },
+    {
+      "id": "2026a-42",
+      "answer": "ac",
+      "sources": [
+        "https://www.mhlw.go.jp/web/t_doc?dataId=00ta1414&dataType=1&pageNo=1",
+        "https://www.mhlw.go.jp/content/10800000/000903657.pdf"
+      ]
+    },
+    {
+      "id": "2026a-43",
+      "answer": "e",
+      "sources": [
+        "https://www.jsmi.gr.jp/wp/docu/2021/10/mekkinhoshouguideline2021.pdf"
+      ]
+    },
+    {
+      "id": "2026a-44",
+      "answer": "c",
+      "sources": [
+        "https://anesth.or.jp/files/pdf/20150526guideline.pdf"
+      ]
+    },
+    {
+      "id": "2026a-45",
+      "answer": "c",
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/17377115/",
+        "https://anesth.or.jp/files/pdf/practical_localanesthesia.pdf"
+      ]
+    },
+    {
+      "id": "2026a-46",
+      "answer": "b",
+      "sources": [
+        "https://www.jsth.org/wordpress/com/c1/c1-7/"
+      ]
+    },
+    {
+      "id": "2026a-47",
+      "answer": "ab",
+      "sources": [
+        "https://anesth.or.jp/files/pdf/guideline_checkout_20221117.pdf"
+      ]
+    },
+    {
+      "id": "2026a-48",
+      "answer": "be",
+      "sources": [
+        "https://www.jsmi.gr.jp/wp/docu/2021/10/mekkinhoshouguideline2021.pdf"
+      ]
+    },
+    {
+      "id": "2026a-49",
+      "answer": "a",
+      "sources": [
+        "https://ja-ces.or.jp/ja-ces/wp-content/uploads/2020/02/b6d3cafd806361d78cb3523d2b290518.pdf",
+        "https://www.mhlw.go.jp/web/t_doc?dataId=00tc2925&dataType=1&pageNo=1"
+      ]
+    },
+    {
+      "id": "2026a-50",
+      "answer": "e",
+      "sources": [
+        "https://www.pmda.go.jp/files/000207017.pdf"
+      ]
+    },
+    {
+      "id": "2026a-51",
+      "answer": "e",
+      "sources": [
+        "https://multimedia.3m.com/mws/media/798416O/operators-manual-japanese.pdf"
+      ]
+    },
+    {
+      "id": "2026a-52",
+      "answer": "d",
+      "sources": [
+        "https://www.pmda.go.jp/PmdaSearch/kikiDetail/ResultDataSetPDF/530361_20900BZY00861000_A_01_13"
+      ]
+    },
+    {
+      "id": "2026a-53",
+      "answer": "e",
+      "sources": [
+        "https://www.pmda.go.jp/medical_devices/2020/M20200327001/370141000_30200BZX00084_F100_1.pdf"
+      ]
+    },
+    {
+      "id": "2026a-54",
+      "answer": "be",
+      "sources": [
+        "https://esctlg.panasonic.biz/iportal/CatalogPageGroupDetail.do?catalogID=7740110000&method=initial_screen&pageGroupID=253&volumeID=PEWJ0001",
+        "https://www.mext.go.jp/component/b_menu/shingi/toushin/__icsFiles/afieldfile/2016/11/01/1378595_6.pdf",
+        "https://ja-ces.or.jp/03publish/kaisi_pdf/2022-No75-2.pdf"
+      ]
+    },
+    {
+      "id": "2026a-55",
+      "answer": "c",
+      "sources": [
+        "https://doi.org/10.1001/jama.2023.12914",
+        "https://www.mhlw.go.jp/content/11127000/001665404.pdf"
+      ]
+    },
+    {
+      "id": "2026a-56",
+      "answer": "ac",
+      "sources": [
+        "https://www.jrc.or.jp/mr/relate/info/pdf/yuketsuj_2502_185.pdf",
+        "https://www.mhlw.go.jp/content/11127000/001665404.pdf"
+      ]
+    },
+    {
+      "id": "2026a-57",
+      "answer": "ac",
+      "sources": [
+        "https://anesth.or.jp/files/pdf/4_analgesics_and_antagonists.pdf"
+      ]
+    },
+    {
+      "id": "2026a-58",
+      "answer": "c",
+      "sources": [
+        "https://anesth.or.jp/files/pdf/kyoiku4_20220627.pdf"
+      ]
+    },
+    {
+      "id": "2026a-59",
+      "answer": "bcd",
+      "sources": [
+        "https://anesth.or.jp/files/pdf/20150427-2guidelin.pdf"
+      ]
+    },
+    {
+      "id": "2026a-60",
+      "answer": "ac",
+      "sources": [
+        "https://anesth.or.jp/files/pdf/safe_airway_management_extubation_early_postoperative_period.pdf"
+      ]
+    },
+    {
+      "id": "2026b-1",
+      "answer": "cd",
+      "sources": [
+        "https://anesth.or.jp/files/pdf/20150409-1guidelin.pdf"
+      ]
+    },
+    {
+      "id": "2026b-2",
+      "answer": "b",
+      "sources": [
+        "https://anesth.or.jp/files/pdf/response_practical_guide_to_anaphylaxis.pdf"
+      ]
+    },
+    {
+      "id": "2026b-3",
+      "answer": "b",
+      "sources": [
+        "https://anesth.or.jp/files/pdf/response_practical_guide_to_anaphylaxis.pdf"
+      ]
+    },
+    {
+      "id": "2026b-4",
+      "answer": "b",
+      "sources": [
+        "https://anesth.or.jp/files/pdf/practical_guide_for_safe_sedation_20220628.pdf"
+      ]
+    },
+    {
+      "id": "2026b-5",
+      "answer": "b",
+      "sources": [
+        "https://anesth.or.jp/files/pdf/safe_airway_management_extubation_early_postoperative_period.pdf"
+      ]
+    },
+    {
+      "id": "2026b-6",
+      "answer": "bc",
+      "sources": [
+        "https://www.rcp.ac.uk/resources/national-early-warning-score-news-2/"
+      ]
+    },
+    {
+      "id": "2026b-7",
+      "answer": "e",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC3139886/"
+      ]
+    },
+    {
+      "id": "2026b-8",
+      "answer": "ce",
+      "sources": [
+        "https://www.pmda.go.jp/PmdaSearch/kikiDetail/ResultDataSetPDF/530225_21900BZX01107000_A_01_07"
+      ]
+    },
+    {
+      "id": "2026b-9",
+      "answer": "e",
+      "sources": [
+        "https://doi.org/10.1097/AO9.0000000000000002"
+      ]
+    },
+    {
+      "id": "2026b-10",
+      "answer": "a",
+      "sources": [
+        "https://www.j-circ.or.jp/cms/wp-content/uploads/2025/03/JCS2025_Tamura.pdf",
+        "https://www.jrs.or.jp/publication/file/COPD6_20220726.pdf"
+      ]
+    },
+    {
+      "id": "2026b-11",
+      "answer": "a",
+      "sources": [
+        "https://anesth.or.jp/files/pdf/practical_guide_for_safe_sedation_20220628.pdf"
+      ]
+    },
+    {
+      "id": "2026b-12",
+      "answer": "c",
+      "sources": [
+        "https://showa.repo.nii.ac.jp/record/233/files/75_696.pdf"
+      ]
+    },
+    {
+      "id": "2026b-13",
+      "answer": "ce",
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/1853697/"
+      ]
+    },
+    {
+      "id": "2026b-14",
+      "answer": "b",
+      "sources": [
+        "https://ucsdgas.wordpress.com/wp-content/uploads/2020/07/benumof_return-to-an-unparalyzed-state-following-1mgkg-iv-succinylcholine.pdf",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4650961/"
+      ]
+    },
+    {
+      "id": "2026b-15",
+      "answer": "b",
+      "sources": [
+        "https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/671147_3319408A1020_1_10"
+      ]
+    },
+    {
+      "id": "2026b-16",
+      "answer": "ad",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9885487/"
+      ]
+    },
+    {
+      "id": "2026b-17",
+      "answer": "a",
+      "sources": [
+        "https://www.j-circ.or.jp/cms/wp-content/uploads/2021/03/JCS2021_Ohte.pdf"
+      ]
+    },
+    {
+      "id": "2026b-18",
+      "answer": "cd",
+      "sources": [
+        "https://www.iasp-pain.org/advocacy/definitions-of-chronic-pain-syndromes/",
+        "https://pubmed.ncbi.nlm.nih.gov/40070006/"
+      ]
+    },
+    {
+      "id": "2026b-19",
+      "answer": "de",
+      "sources": [
+        "https://www.jstage.jst.go.jp/article/jjsca/39/3/39_303/_article/-char/ja",
+        "https://anesth.or.jp/files/pdf/4_analgesics_and_antagonists.pdf"
+      ]
+    },
+    {
+      "id": "2026b-20",
+      "answer": "ac",
+      "sources": [
+        "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryouhoken/dl/chousa_01-3.pdf",
+        "https://journal.jssoc.or.jp/articles/text/1250020155.html?page=6"
+      ]
+    },
+    {
+      "id": "2026b-22",
+      "answer": "c",
+      "sources": [
+        "https://www.reconstruction.go.jp/topics/main-cat1/sub-cat1-1/20230331_kisoteki_jouhou13.pdf"
+      ]
+    },
+    {
+      "id": "2026b-23",
+      "answer": "b",
+      "sources": [
+        "https://www.asahq.org/~/media/sites/asahq/files/public/resources/standards-guidelines/practice-advisory-for-the-prevention-of-perioperative-peripheral-neuropathies.pdf"
+      ]
+    },
+    {
+      "id": "2026b-24",
+      "answer": "d",
+      "sources": [
+        "https://www.mhlw.go.jp/file/06-Seisakujouhou-12400000-Hokenkyoku/0000196433.pdf"
+      ]
+    },
+    {
+      "id": "2026b-25",
+      "answer": "c",
+      "sources": [
+        "https://anesth.or.jp/files/pdf/practical_guide_for_safe_sedation_20220628.pdf"
+      ]
+    },
+    {
+      "id": "2026b-26",
+      "answer": "b",
+      "sources": [
+        "https://www.cdc.gov/hepatitis-b/hcp/infection-control/index.html"
+      ]
+    },
+    {
+      "id": "2026b-27",
+      "answer": "d",
+      "sources": [
+        "https://anesth.or.jp/files/pdf/practical_guide_for_central_arrest_20211227.pdf"
+      ]
+    },
+    {
+      "id": "2026b-28",
+      "answer": "be",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC3139886/",
+        "https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/470034_3334402G1048_1_16"
+      ]
+    },
+    {
+      "id": "2026b-29",
+      "answer": "c",
+      "sources": [
+        "https://anesth.or.jp/files/pdf/guideline_0604.pdf",
+        "https://anesth.or.jp/files/pdf/4_venous_medicine.pdf"
+      ]
+    },
+    {
+      "id": "2026b-30",
+      "answer": "d",
+      "sources": [
+        "https://anesth.or.jp/files/pdf/4_analgesics_and_antagonists.pdf"
+      ]
+    },
+    {
+      "id": "2026b-31",
+      "answer": "b",
+      "sources": [
+        "https://www.nihs.go.jp/dig/sireport/weekly16/22181101.pdf",
+        "https://www.jstage.jst.go.jp/article/circj/87/9/87_CJ-22-0609/_html/-char/en"
+      ]
+    },
+    {
+      "id": "2026b-32",
+      "answer": "e",
+      "sources": [
+        "https://www.jstage.jst.go.jp/article/circj/87/9/87_CJ-22-0609/_html/-char/en"
+      ]
+    },
+    {
+      "id": "2026b-34",
+      "answer": "d",
+      "sources": [
+        "https://www.med.osaka-u.ac.jp/pub/imed3/disease/d-immu04-6.html"
+      ]
+    },
+    {
+      "id": "2026b-35",
+      "answer": "c",
+      "sources": [
+        "https://anesth.or.jp/files/pdf/4_obstetric_anesthetic.pdf",
+        "https://anesth.or.jp/files/pdf/safe_airway_management_extubation_early_postoperative_period.pdf"
+      ]
+    },
+    {
+      "id": "2026b-36",
+      "answer": "e",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11569438/"
+      ]
+    },
+    {
+      "id": "2026b-37",
+      "answer": "b",
+      "sources": [
+        "https://www.glasgowcomascale.org/downloads/GCS-Assessment-Aid-English.pdf"
+      ]
+    },
+    {
+      "id": "2026b-38",
+      "answer": "bd",
+      "sources": [
+        "https://anesth.or.jp/files/pdf/4_hypnosis_sedative.pdf",
+        "https://anesth.or.jp/files/pdf/4_venous_medicine.pdf"
+      ]
+    },
+    {
+      "id": "2026b-40",
+      "answer": "a",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9885487/",
+        "https://www.jrs.or.jp/publication/file/COPD6_20220726.pdf"
+      ]
+    },
+    {
+      "id": "2026b-41",
+      "answer": "e",
+      "sources": [
+        "https://www.jstage.jst.go.jp/article/jjsca/40/2/40_172/_pdf"
+      ]
+    },
+    {
+      "id": "2026b-42",
+      "answer": "ac",
+      "sources": [
+        "https://eifu.edwards.com/eifu/5970f1b346e0fb00015e5f4d/10013498004_EN.pdf"
+      ]
+    },
+    {
+      "id": "2026b-43",
+      "answer": "be",
+      "sources": [
+        "https://www.mhlw.go.jp/file/05-Shingikai-12404000-Hokenkyoku-Iryouka/0000187182.pdf",
+        "https://pubmed.ncbi.nlm.nih.gov/38694644/",
+        "https://showa.repo.nii.ac.jp/record/233/files/75_696.pdf"
+      ]
+    },
+    {
+      "id": "2026b-44",
+      "answer": "d",
+      "sources": [
+        "https://anesth.or.jp/files/pdf/safe_airway_management_extubation_early_postoperative_period.pdf"
+      ]
+    },
+    {
+      "id": "2026b-45",
+      "answer": "ae",
+      "sources": [
+        "https://tokyo-mc.hosp.go.jp/wp-content/uploads/2022/11/000153729_22.pdf",
+        "https://anesth.or.jp/files/pdf/4_analgesics_and_antagonists.pdf",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9885487/"
+      ]
+    },
+    {
+      "id": "2026b-46",
+      "answer": "ce",
+      "sources": [
+        "https://noge.med.nagoya-cu.ac.jp/disease/vascular/moyamoya/",
+        "https://www.jstage.jst.go.jp/article/jscn/44/6/44_478/_article/-char/ja/"
+      ]
+    },
+    {
+      "id": "2026b-47",
+      "answer": "e",
+      "sources": [
+        "https://www.mhlw.go.jp/web/t_doc?dataId=00010630&dataType=0&pageNo=1"
+      ]
+    },
+    {
+      "id": "2026b-48",
+      "answer": "bc",
+      "sources": [
+        "https://www.jstage.jst.go.jp/article/jjsca/34/5/34_761/_pdf/-char/ja"
+      ]
+    },
+    {
+      "id": "2026b-50",
+      "answer": "e",
+      "sources": [
+        "https://jpccs.jp/10.9794/jspccs.31.148/data/index.html",
+        "https://eifu.edwards.com/eifu/5970f1b346e0fb00015e5f4d/10013498004_EN.pdf"
+      ]
+    },
+    {
+      "id": "2026b-51",
+      "answer": "d",
+      "sources": [
+        "https://www.jstage.jst.go.jp/article/jjsca/40/2/40_172/_pdf",
+        "https://jpccs.jp/10.9794/jspccs.31.148/data/index.html"
+      ]
+    },
+    {
+      "id": "2026b-52",
+      "answer": "d",
+      "sources": [
+        "https://sls.org/the-3rd-edition-prevention-management/chapter-7/"
+      ]
+    },
+    {
+      "id": "2026b-53",
+      "answer": "bd",
+      "sources": [
+        "https://anesth.or.jp/files/pdf/safe_airway_management_extubation_early_postoperative_period.pdf"
+      ]
+    },
+    {
+      "id": "2026b-54",
+      "answer": "ac",
+      "sources": [
+        "https://anesth.or.jp/files/pdf/safe_airway_management_extubation_early_postoperative_period.pdf"
+      ]
+    },
+    {
+      "id": "2026b-55",
+      "answer": "cd",
+      "sources": [
+        "https://sls.org/the-3rd-edition-prevention-management/chapter-7/"
+      ]
+    },
+    {
+      "id": "2026b-56",
+      "answer": "cd",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC3939322/",
+        "https://anesth.or.jp/files/pdf/guideline_akuseikounetsu.pdf"
+      ]
+    },
+    {
+      "id": "2026b-57",
+      "answer": "abc",
+      "sources": [
+        "https://sls.org/the-3rd-edition-prevention-management/chapter-7/"
+      ]
+    },
+    {
+      "id": "2026b-58",
+      "answer": "ae",
+      "sources": [
+        "https://doi.org/10.1097/AO9.0000000000000002",
+        "https://anesth.or.jp/files/pdf/safe_airway_management_extubation_early_postoperative_period.pdf",
+        "https://www.jrs.or.jp/publication/file/COPD6_20220726.pdf"
+      ]
+    },
+    {
+      "id": "2026b-59",
+      "answer": "ce",
+      "sources": [
+        "https://anesth.or.jp/files/pdf/safe_airway_management_extubation_early_postoperative_period.pdf"
+      ]
+    },
+    {
+      "id": "2026b-60",
+      "answer": "ad",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9291554/"
+      ]
+    }
+  ],
+  "pendingOriginalQuestions": [
+    "2026b-21",
+    "2026b-33",
+    "2026b-39",
+    "2026b-49"
+  ],
+  "figures": {
+    "2026a-27": "全5本の左端を同じ幅だけ除外し手書きを除去。保持波形と原ラベルの画素を保存。",
+    "2026a-34": "手書きのない図領域だけを切り出し。",
+    "2026b-14": "手書き丸印を局所除去。印刷曲線・文字を保護。"
+  }
+}
