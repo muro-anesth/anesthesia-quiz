@@ -587,6 +587,14 @@
       ]
     },
     {
+      "id": "2026b-21",
+      "answer": "bc",
+      "sources": [
+        "https://anesth.or.jp/files/pdf/4_analgesics_and_antagonists.pdf",
+        "https://www.jstage.jst.go.jp/article/jjspc/32/7/32_24-0058/_html/-char/ja"
+      ]
+    },
+    {
       "id": "2026b-22",
       "answer": "c",
       "sources": [
@@ -667,6 +675,13 @@
       ]
     },
     {
+      "id": "2026b-33",
+      "answer": "e",
+      "sources": [
+        "https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/530169_1179002F1068_3_10"
+      ]
+    },
+    {
       "id": "2026b-34",
       "answer": "d",
       "sources": [
@@ -701,6 +716,14 @@
       "sources": [
         "https://anesth.or.jp/files/pdf/4_hypnosis_sedative.pdf",
         "https://anesth.or.jp/files/pdf/4_venous_medicine.pdf"
+      ]
+    },
+    {
+      "id": "2026b-39",
+      "answer": "bc",
+      "sources": [
+        "https://anesth.or.jp/files/pdf/4_analgesics_and_antagonists.pdf",
+        "https://www.info.pmda.go.jp/juutoku/file/jfm1909005.pdf"
       ]
     },
     {
@@ -770,6 +793,13 @@
       "answer": "bc",
       "sources": [
         "https://www.jstage.jst.go.jp/article/jjsca/34/5/34_761/_pdf/-char/ja"
+      ]
+    },
+    {
+      "id": "2026b-49",
+      "answer": "b",
+      "sources": [
+        "https://www.asecho.org/wp-content/uploads/2014/05/2013_Performing-Comprehensive-TEE.pdf"
       ]
     },
     {
@@ -855,15 +885,18 @@
       ]
     }
   ],
-  "pendingOriginalQuestions": [
-    "2026b-21",
-    "2026b-33",
-    "2026b-39",
-    "2026b-49"
-  ],
   "figures": {
     "2026a-27": "全5本の左端を同じ幅だけ除外し手書きを除去。保持波形と原ラベルの画素を保存。",
     "2026a-34": "手書きのない図領域だけを切り出し。",
     "2026b-14": "手書き丸印を局所除去。印刷曲線・文字を保護。"
+  },
+  "learningAdaptations": {
+    "approvedOn": "2026-11-22",
+    "questionIds": [
+      "2026b-21",
+      "2026b-33",
+      "2026b-39",
+      "2026b-49"
+    ]
   }
 }
