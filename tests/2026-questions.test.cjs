@@ -18,10 +18,9 @@ test('2026 published questions agree with annual totals, source audit and X3 ins
     assert.deepEqual(Object.keys(q.choices).sort(), ['a', 'b', 'c', 'd', 'e']);
     assert.ok(/^[a-e]{1,3}$/.test(q.answer));
     assert.equal(new Set(q.answer).size, q.answer.length);
-    if (audit.learningAdaptations.questionIds.includes(q.id)) {
-      assert.match(q.stem, /^【学習用改変】/);
-      assert.match(q.explanation, /^【学習用改変】/);
-    } else {
+    assert.doesNotMatch(q.stem, /【学習用改変】/, q.id);
+    assert.doesNotMatch(q.explanation, /【学習用改変】/, q.id);
+    if (!audit.learningAdaptations.questionIds.includes(q.id)) {
       assert.match(q.explanation, /^【推定正答・独自解説】/);
     }
     assert.equal(q.explanation.split('\n\n').length, 2);
