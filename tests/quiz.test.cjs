@@ -590,6 +590,7 @@ test('each study mode has one star in the question card and explanation beside t
     await s.click('☆ チェック');
     await s.clickChoice('a');
     assert.equal(stars().length, 1, mode + ' after');
+    assert.match(s.text(), /A\.✓ 選択・正答/);
     const dock = s.renderer.root.findByProps({'aria-label':'回答結果と次の操作'});
     assert.equal(dock.findAllByType('button').filter(b => /^★を/.test(b.props['aria-label'] ?? '')).length, 0);
     const explanation = s.button('解説を見る');
@@ -1046,6 +1047,8 @@ test("opening and closing explanation never saves an answer; next saves automati
   await s.click("選択肢A");
   await s.click("解説を見る");
   assert.equal(s.renderer.root.findAllByProps({ role: "dialog" }).length, 1);
+  const dialog = s.renderer.root.findByProps({ role: "dialog" });
+  assert.equal(dialog.findByProps({ tabIndex: 0 }).props.style.overflowY, "auto");
   await s.click("×");
   assert.equal(s.calls.filter(Array.isArray).length, 0);
   await s.click("次の問題 →");
@@ -1164,6 +1167,10 @@ test('X3 incorrect combination remains unanswered after two and records an autom
  const s=await setup({question:x3Question()});await s.click('クイズ');
  await s.clickChoice('a');await s.clickChoice('c');assert.ok(!s.button('次の問題 →'));
  await s.clickChoice('d');assert.match(s.text(),/✗ 不正解/);assert.match(s.text(),/B・C・D/);
+ assert.match(s.text(), /A\.× 選択項目A/);
+ assert.match(s.text(), /B\.正答項目B/);
+ assert.match(s.text(), /C\.✓ 選択・正答項目C/);
+ assert.match(s.text(), /E\.項目E/);
  await s.click('保存して終了');assert.equal(s.calls.filter(Array.isArray)[0][4],'again');await s.close();
 });
 test('daily and starred X3 questions keep all three selected keys through their existing save path',async()=>{
@@ -1183,7 +1190,10 @@ test('exam X3 in both A and B waits for three and preserves all-or-nothing gradi
  await s.clickChoice('d');await s.clickChoice('b');assert.match(s.text(),/（2\/3）/);assert.ok(!s.button('結果を見る'));
  await s.clickChoice('c');assert.match(s.text(),/✓ 正解/);await s.click('結果を見る');await s.click('B問題へ進む');
  assert.match(s.text(),/（0\/3）/);await s.clickChoice('a');await s.clickChoice('b');assert.ok(!s.button('結果を見る'));
- await s.clickChoice('e');assert.match(s.text(),/✗ 不正解/);await s.click('結果を見る');
+ await s.clickChoice('e');assert.match(s.text(),/✗ 不正解/);
+ assert.match(s.text(), /E\.× 選択項目E/);
+ assert.match(s.text(), /C\.正答項目C/);
+ await s.click('結果を見る');
  const result=s.calls.find(c=>Array.isArray(c)&&c[0]==='exam')[1];
  assert.equal(result.score,50);assert.equal(result.totalQuestions,2);assert.equal(result.correctAnswers,1);
  assert.deepEqual(Array.from(result.answers,a=>a.selected),['dbc','abe']);

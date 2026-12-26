@@ -4,7 +4,7 @@ import { CHOICE_KEYS } from "../types";
 import { AnswerPanel } from "../components/AutomaticAnswerPanel";
 import type { StarControlProps } from "../components/StarControl";
 import { QuestionCardHeader } from "../components/QuestionCardHeader";
-import { QuestionText } from "../components/QuestionText";
+import { QuestionText, ChoiceStatus } from "../components/QuestionText";
 import { questionViewport, questionScroll } from "../components/answerLayout";
 
 type Props = Pick<
@@ -192,7 +192,13 @@ export function QuestionScreen({
                       <span style={{ fontWeight: 700, minWidth: 18 }}>
                         {key.toUpperCase()}.
                       </span>
-                      <span><QuestionText text={choiceText} />{question.answer.length > 1 && phase === "question" && isSelected && <span style={{ marginLeft: 8, fontWeight: 700 }}>✓ 選択中</span>}</span>
+                      <span>
+                        <ChoiceStatus
+                          selected={isSelected}
+                          correct={phase === "answered" ? isAnswer : undefined}
+                        />
+                        <QuestionText text={choiceText} />
+                      </span>
                     </button>
                   );
                 })}

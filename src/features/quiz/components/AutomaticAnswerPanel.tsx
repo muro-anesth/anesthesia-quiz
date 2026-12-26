@@ -8,7 +8,7 @@ type Props = Pick<QuizController, 'question' | 'isCorrect' | 'handleContinue' | 
 
 export function AnswerPanel({ question, isCorrect, handleContinue, saving, saveError, showExplanation, setShowExplanation }: Props) {
   const explanationButton = useRef<HTMLButtonElement>(null);
-  const closeExplanation = () => { setShowExplanation(false); explanationButton.current?.focus(); };
+  const closeExplanation = () => { setShowExplanation(false); explanationButton.current?.focus({ preventScroll: true }); };
   if (!question) return null;
   return <section aria-label="回答結果と次の操作" style={answerDock}>
     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 8 }}>
